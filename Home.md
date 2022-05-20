@@ -23,20 +23,20 @@
 ## Pools can be found at:
 ***
 
-*Pulsar Team Pool: The Official Pulsar Pool will be unavailable until further notice
+* Pulsar Team Pool: The Official Pulsar Pool will be unavailable until further notice
 
 * [Mining Pool Stats](https://miningpoolstats.stream/pulsarcoin)
 
 
-* [CoolMinerZ](https://coolminerz.hopto.org/)
-Pool Fees:
-Shared (0.5 %)
+* [CoolMinerZ](https://coolminerz.hopto.org/) <br />
+Pool Fees: <br />
+Shared (0.5 %) <br />
 Solo   (1.0 %)
 
 
-* [Rplant](https://pool.rplant.xyz/#pulsar)
-Pool Fees:
-Shared (1.0 %)
+* [Rplant](https://pool.rplant.xyz/#pulsar) <br />
+Pool Fees: <br />
+Shared (1.0 %) <br />
 Solo   (2.0 %)
 
 
