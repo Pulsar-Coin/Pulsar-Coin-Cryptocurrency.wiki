@@ -40,9 +40,9 @@ Shared (1.0 %) <br />
 Solo   (2.0 %)
 
 
-* [MiningPools.pro](https://miningpools.pro/)
-Pool Fees:
-Shared (0.3%)
+* [MiningPools.pro](https://miningpools.pro/) <br />
+Pool Fees: <br />
+Shared (0.3%) <br />
 Solo   (0.5%)
 
 
