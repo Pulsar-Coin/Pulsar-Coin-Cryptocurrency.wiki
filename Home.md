@@ -20,5 +20,31 @@
 * [Phoenix Gaming PLSR Explorer](https://pool.phoenixgaming.cc/explorer/PLSR)
 
 
+## Pools can be found at:
+***
+
+*Pulsar Team Pool: The Official Pulsar Pool will be unavailable until further notice
+
+* [Mining Pool Stats](https://miningpoolstats.stream/pulsarcoin)
+
+
+* [CoolMinerZ](https://coolminerz.hopto.org/)
+Pool Fees:
+Shared (0.5 %)
+Solo   (1.0 %)
+
+
+* [Rplant](https://pool.rplant.xyz/#pulsar)
+Pool Fees:
+Shared (1.0 %)
+Solo   (2.0 %)
+
+
+* [MiningPools.pro](https://miningpools.pro/)
+Pool Fees:
+Shared (0.3%)
+Solo   (0.5%)
+
+
 
 _Notice: Projects above marked "unofficial" are monitored by the Pulsar Team but are not managed by the Pulsar Team. Use these services at your own risk, even though the content was reviewed and approved on the date of this publication. The team reserves the right to remove these services whenever an issue is reported or any other scenario arises._ 
