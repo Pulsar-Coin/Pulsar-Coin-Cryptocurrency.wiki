@@ -6,9 +6,12 @@ _Notice: Submit hashrates for your processors in the #hashrates channel in the P
 | :--------------: | :--: | :---: | :-----: | :---: |:------------------------: |
 | Intel  | Dual Xeon 2699v3  | 18  | 36  | 2.7 Ghz   | 178.67 kH/s              |
 | Intel  | Dual Xeon 2698v4  | 20  | 40  | 2.3 Ghz   | 81.19 kH/s               |
+| Intel  | Xeon 1240v5       | 8   | 8   | 3.6 Ghz   | 29.06 kH/s               |
 | Intel  | Xeon 1650v3       | 6   | 12  | 3.5 Ghz   | 35.55 kH/s               |
+| AMD    | EPYC 7443         | 24  | 48  | 2.9 Ghz   | 382.89 kH/s              |
 | Ryzen  | Threadripper Pro 3995WX | 64  | 128  | 3.6 Ghz   | 466.80 kH/s       |
 | Ryzen  | 5950X             | 12  | 24  | 4.0 Ghz   | 155.00 kH/s              |
+| Ryzen  | 5950X             | 12  | 24  | 4.1 Ghz   | 147.35 kH/s              |
 | Ryzen  | 5900X             | 12  | 24  | 4.2 Ghz   | 122.33 kH/s              |
 | Ryzen  | 5600X             | 6   | 12  | 4.5 Ghz   | 57.40 kH/s               |
 | Ryzen  | 3950X             | 14  | 28  | 3.7 Ghz   | 138.04 kH/s              |
