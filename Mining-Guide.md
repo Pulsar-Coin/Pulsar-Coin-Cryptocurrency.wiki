@@ -1,5 +1,7 @@
 # PulsarCoin Mining Guide
 
+### UPDATE: Due to the recent development of GPU miners for the curvehash algorithm it's currently not efficient to mine Pulsar with a CPU. Join the [PulsarCoin Discord](https://discord.gg/7feEVsvDj9) for the latest mining developments and discussion. 
+
 ## Requirements
 To get started mining PulsarCoin you will need:
  - a PC with a 64-bit x86 CPU
