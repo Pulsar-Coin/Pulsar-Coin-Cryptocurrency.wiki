@@ -16,6 +16,7 @@ or
 ./pulsar-cli getnewaddress "LABEL"
 ```
 **Note**: Copy or write down this address for later, you will use it to receive PLSR from mining or exchanges.
+
 4. Optional but recommended, encrypt your wallet with a passphrase:
 ```
 ./pulsar-cli encryptwallet "YOUR PASSPHRASE HERE"
@@ -26,7 +27,7 @@ or
 ```
 6. You can unlock your wallet for staking only with the following command:
 ```
-./pulsar-cli walletpassphrase "YOUR PASSPHRASE HERE" 960000 true
+./pulsar-cli walletpassphrase "YOUR PASSPHRASE HERE" 96000000 true
 ```
 7. You can view the status of your wallet with this command:
 ```

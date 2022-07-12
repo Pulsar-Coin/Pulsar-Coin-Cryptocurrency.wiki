@@ -68,6 +68,11 @@
 
      <img src="images/win-gui-unlock.png" width="400">
 
+**NOTE**: If you don't need to send PLSR and only want the wallet unlocked for staking, click the Help menu > Debug window > Console tab, then in the text box at the bottom type `walletpassphrase "YourWalletPasswordHere" 96000000 true` and hit Enter.
+
+<img src="images/win-gui-consoleunlock.png" width="300"> ->
+<img src="images/win-gui-consoleunlocked.png" width="300">
+
  16. The message about a locked wallet should now be gone and the lock icon at the bottom right changed to an unlocked icon.
 
      <img src="images/win-gui-unlockedicon.png" width="100">
