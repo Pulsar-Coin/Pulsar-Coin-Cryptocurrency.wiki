@@ -12,7 +12,7 @@ To get started mining PulsarCoin you will need:
 
 Whether it is profitable for you to mine PLSR depends on your hardware and electricity cost. If the cost of electricity is higher than the cost to buy the same amount of PLSR/day, then you may want to [buy PLSR](Getting-Started-Guide#2-buy-or-mine-your-first-plsr) and [stake it](Getting-Started-Guide#3-stake-your-plsr-to-earn-more).
 
-As difficulty changes rewards may go down, but at the moment 100KH/s will earn about 25 PLSR/day.
+As difficulty changes rewards may go down, but at the moment 100KH/s will earn about 5 PLSR/day.
 
 ## Start Mining
 
