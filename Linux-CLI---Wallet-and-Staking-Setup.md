@@ -1,11 +1,13 @@
  1. Download the latest Pulsar Linux release and extract:
  ```
- wget https://github.com/PulsarCoin/Pulsar-Coin-Cryptocurrency/releases/download/v1.1.1/pulsar-1.1.1-linux_gnu64.tar.gz
-tar xvf pulsar-1.1.1-linux_gnu64.tar.gz
+wget https://github.com/PulsarCoin/Pulsar-Coin-Cryptocurrency/releases/download/v1.1.4/Pulsar_1.1.4.1_LINUX_GNU.tar.gz
+tar xvf Pulsar_1.1.4.1_LINUX_GNU.tar.gz
+mv build_114/* .
+rmdir build_114
 ```
  2. Run `pulsard` in the background as a server to start syncing the blockchain:
  ```
- ./pulsard --server --daemon --banscore=10000
+./pulsard --server --daemon
  ```
 3. View your default wallet address, or generate a new receiving address:
 ```
@@ -23,7 +25,7 @@ or
 ```
 5. After encrypting your wallet `pulsard` is stopped, simply re-run the command from step 2 to restart it:
 ```
-./pulsard --daemon --server --banscore=10000
+./pulsard --daemon --server
 ```
 6. You can unlock your wallet for staking only with the following command:
 ```
