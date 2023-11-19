@@ -1,6 +1,6 @@
  1. Download the latest Pulsar Linux release and extract:
  ```
-wget https://github.com/PulsarCoin/Pulsar-Coin-Cryptocurrency/releases/download/v1.1.5/Pulsar-1.1.5.1-x86_64-linux.tar
+wget https://github.com/PulsarCoin/Pulsar-Coin-Cryptocurrency/releases/download/v1.1.6/Pulsar-1.1.6.2-x86_64-linux.tar.gz
 tar xvf Pulsar-1.1.5.1-x86_64-linux.tar
 ```
  2. Run `pulsard` in the background as a server to start syncing the blockchain:
