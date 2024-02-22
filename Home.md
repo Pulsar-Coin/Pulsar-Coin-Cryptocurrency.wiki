@@ -25,7 +25,7 @@
 
 * [Mining Pool Stats: **Curvehash**](https://miningpoolstats.stream/pulsarcoin-curvehash)
 * [Mining Pool Stats: **MinotaurX**](https://miningpoolstats.stream/pulsarcoin-minotaurx)
-* [Pulsar Explorer Top Miners List:](https://explorer.pulsarcoin.info/mining/)
+* [Pulsar Explorer Top Miners List](https://explorer.pulsarcoin.info/mining/)
 
 
 _Notice: Projects above marked "unofficial" are monitored by the Pulsar Team but are not managed by the Pulsar Team. Use these services at your own risk, even though the content was reviewed and approved on the date of this publication. The team reserves the right to remove these services whenever an issue is reported or any other scenario arises._ 
