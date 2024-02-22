@@ -100,40 +100,7 @@ If your wallet is not syncing the most common reasons are [no peers](#no-active-
 
     <img src="images/win-gui-optionsconfiginfo.png" width="500">
 
-8. Replace all the lines below `# ADDNODES:` with the following list:
-    ```
-    # PulsarCoin Official Nodes:
-    addnode=seed01.pulsarcoin.org
-    addnode=seed02.pulsarcoin.org
-    addnode=seed03.pulsarcoin.org
-    addnode=seed04.pulsarcoin.org
-    addnode=seed05.pulsarcoin.org
-    addnode=seed06.pulsarcoin.org
-
-    # Community Nodes:
-    addnode=2.92.134.10:5995
-    addnode=14.18.42.138:5995
-    addnode=39.164.244.3:5995
-    addnode=42.192.134.125:5995
-    addnode=49.232.0.153:5995
-    addnode=62.122.201.178:5995
-    addnode=65.186.33.100:5995
-    addnode=71.89.244.72:5995
-    addnode=85.230.140.213:5995
-    addnode=91.243.0.112:5995
-    addnode=94.130.34.225:5995
-    addnode=95.129.58.28:5995
-    addnode=95.165.169.188:5995
-    addnode=149.28.244.210:5995
-    addnode=176.215.69.198:5995
-    addnode=192.3.152.135:5995
-    addnode=192.46.215.125:5995
-    ```
-
-    **NOTE**: At this time you may also want to add the following line just above `# ADDNODES:` to prevent peers from being banned to quickly:
-    ```
-    banscore=10000
-    ```
+8. Remove all lines beginning with `addnode=` and `banscore=` from pulsar.conf as these values are already hard coded in the wallet program.
 
 9. Your `pulsar.conf` should now look like this:
 
