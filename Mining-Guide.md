@@ -1,6 +1,6 @@
 # PulsarCoin Mining Guide
 
-### UPDATE: Due to the recent development of GPU miners for the curvehash algorithm it's currently not efficient to mine Pulsar with a CPU. Join the [PulsarCoin Discord](https://discord.gg/7feEVsvDj9) for the latest mining developments and discussion. 
+### UPDATE: Due to the development of **GPU** miners for the curvehash algorithm, it is currently inefficient to mine Pulsar with a **CPU**. Join the [PulsarCoin Discord](https://discord.com/invite/VuDakSctNX) for the latest mining developments and discussion. 
 
 ## Requirements
 To get started mining PulsarCoin you will need:
@@ -12,19 +12,19 @@ To get started mining PulsarCoin you will need:
 
 Whether it is profitable for you to mine PLSR depends on your hardware and electricity cost. If the cost of electricity is higher than the cost to buy the same amount of PLSR/day, then you may want to [buy PLSR](Getting-Started-Guide#2-buy-or-mine-your-first-plsr) and [stake it](Getting-Started-Guide#3-stake-your-plsr-to-earn-more).
 
-As difficulty changes rewards may go down, but at the moment 100KH/s will earn about 5 PLSR/day.
+As difficulty changes, individual earnings may fluctuate.
 
 ## Start Mining
 
 ### Choose a Mining Pool
 
-Check the list of pools on [MiningPoolStats.stream](https://miningpoolstats.stream/pulsarcoin) and pick a pool. Some pools offer different features or have dedicated communities to offer help/advice.
+Check the list of pools and their supported algos on [GPU | Curvehash | MiningPoolStats.stream](https://miningpoolstats.stream/pulsarcoin-curvehash) and/or [CPU | MinotaurX | MiningPoolStats.stream](https://miningpoolstats.stream/pulsarcoin-minotaurx) and pick a pool. Some pools offer different features or have dedicated communities to offer help/advice.
 
 ### Install the Mining App
 
 1. Download the latest [SRBMiner](https://github.com/doktor83/SRBMiner-Multi/releases) for your OS (Windows or Linux).
 
-2. Extract the archive. You should have a folder called `SRBMiner-Multi-0-9-4` with `SRBMiner-MULTI` and a bunch of batch files (.bat) or shell scripts (.sh) called `start-mining-<coin>`. Edit the `start-mining-pulsar` file and replace the `SRBMiner-MULTI` line with the correct one for the pool you chose. See below for more details on how to [configure your miner](#configure-your-miner).
+2. Extract the archive. You should have a folder called `SRBMiner-Multi-2-4-7` with `SRBMiner-MULTI` and a bunch of batch files (.bat) or shell scripts (.sh) called `start-mining-<coin>`. Edit the `start-mining-pulsar` file and replace the `SRBMiner-MULTI` line with the correct one for the pool you chose. See below for more details on how to [configure your miner](#configure-your-miner).
 
 ### Configure Your Miner
 
@@ -37,4 +37,15 @@ SRBMiner-MULTI.exe --algorithm curvehash --pool stratum+ssl://stratum-na.rplant.
 :: Zergpool
 SRBMiner-MULTI.exe --algorithm curvehash --pool stratum+ssl://curvehash.mine.zergpool.com:13343 --wallet <PLSR wallet address>.<Worker Name> -p c=PLSR,mc=PLSR --disable-gpu
 ```
+
+***
+
+## Pulsar Auto-Exchange
+
+[Miningpools.pro](https://miningpools.pro/) supports Pulsar payouts using different mining algorithms beyond just Curvehash and MinotaurX alone. Even though both [Pulsar-Curvehash](https://miningpools.pro/site/gomining?algo=curvehash&symbol=PLSR&coinid=1426) and [Pulsar-MinotaurX](https://miningpools.pro/site/gomining?algo=minotaurx&symbol=PLSRCPU&coinid=1438) are still available, this pool offers additional algorithms, such as Ghostrider, to acquire Pulsar. The Pulsar Auto-Exchange was designed to support Pulsar's price on exchanges through buy-orders while rewarding miners for their hashrate contribution as payouts in PLSR.
+```
+:: SRBMiner Miningpools.pro
+SRBMiner-MULTI.exe --algorithm ghostrider --pool stratum+tcp://miningpools.pro:5477 --wallet <PLSR wallet address>.<Worker Name> --password c=PLSR
+```
+
 
