@@ -1,16 +1,16 @@
-If you have any questions about PulsarCoin (PLSR) that are not answered on the website, the [PulsarCoin Discord](https://discord.gg/7feEVsvDj9) has many active members who can answer your questions or direct you to someone who can.
+If you have any questions about PulsarCoin (PLSR) that are not answered on the website, the [PulsarCoin Discord](https://discord.com/invite/VuDakSctNX) has many active members who can answer your questions or direct you to someone who can.
 
 ## 1. Get the Pulsar Wallet
 
-Before you can acquire PLSR you need a place to store it. See the [Windows wallet setup guide](Windows-GUI---Wallet-Setup) or the [Linux CLI wallet setup guide](Linux-CLI---Wallet-and-Staking-Setup) for step-by-step instructions to install the Pulsar wallet and get an address to deposit your PLSR.
+Before you can acquire PLSR you need a place to store it. See the [Windows wallet setup guide](Windows-GUI---Wallet-Setup) or the [Linux CLI wallet setup guide](Linux-CLI---Wallet-and-Staking-Setup) for step-by-step instructions to install the Pulsar Desktop wallet and get an address to deposit your PLSR.
 
-Another option is to sign up for an online wallet to store and stake your PLSR. While the official Pulsar wallet is recommended, an online wallet is a convenient option for those who plan to stake and hold PLSR.
+Another option is to sign up for an online wallet to store and stake your PLSR. While the official Pulsar Desktop wallet is recommended, an online wallet is a convenient option for those who plan to stake and hold PLSR. The Pulsar team offers an online wallet accessible through Discord.
 
-**NOTE**: It's critical to keep a backup of your `wallet.dat` file. This file contains your private keys and without them you will lose acess to any PLSR stored in your wallet. See the [Windows Backup Guide](Windows-GUI---Troubleshooting#back-up-your-wallet) for instructions.
+**NOTE**: When using the Pulsar Desktop wallet, it is critical to keep a backup of your `wallet.dat` file. This file contains your private keys and without them you will lose acess to any PLSR stored in your wallet. See the [Windows Backup Guide](Windows-GUI---Troubleshooting#back-up-your-wallet) for instructions.
 
 ## 2. Buy or Mine Your First PLSR
 
-The fastest way to acquire your first PLSR is to buy it. [Exbitron](https://www.exbitron.com) offers BTC, LTC, and BUSD trading pairs.
+The fastest way to acquire your first PLSR is to buy it. [Xeggex](https://xeggex.com/market/PLSR_USDT) offers several trading pairs, including [PLSR-USDT](https://xeggex.com/market/PLSR_USDT), [PLSR-BTC](https://xeggex.com/market/PLSR_BTC), [PLSR-LTC](https://xeggex.com/market/PLSR_LTC), and [PLSR-XPE](https://xeggex.com/market/PLSR_XPE).
 
 If you have a computer you can also mine PLSR. See the [Pulsar Mining Guide](Mining-Guide) for details.
 
