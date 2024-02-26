@@ -58,23 +58,23 @@ At the present time, Pulsar Coin is chiefly traded on [XeggeX](https://xeggex.co
 
 From our [Pulsar Whitepaper](https://drive.google.com/file/d/1PNd9VrxJqK3qUKYHVzck79Aw82E-CLt-/view?pli=1), pp.14-15:
 
-Coin Name: Pulsar Coin
-Ticker: PLSR
-Total supply: 500,000,000 (500 Million PLSR)
-Team premined supply: 50,000,000 (50 Million PLSR | 10%)
-Launch supply: 450,000,000 (450 Million PLSR | 90%)
-Block Maturity: 41
-Curvehash (PoW) block time: 187 seconds
-MinotaurX (PoW) block time: 125 seconds
-Staking (PoS) block time: 75 seconds
-Average block time: 38 seconds
-Difficulty time: 2,304 blocks
-Block reward: 45 PLSR
-Daily Emissions: 100,000 PLSR
-P2P Port: 5995
-RPC Port: 5996
-Halving period: 2,500,000 blocks (PoW Mined) (~5.85 yrs)
-Total PoW + PoS reward phase: 202.2 yrs
+<br> Coin Name: Pulsar Coin
+<br> Ticker: PLSR
+<br> Total supply: 500,000,000 (500 Million PLSR)
+<br> Team premined supply: 50,000,000 (50 Million PLSR | 10%)
+<br> Launch supply: 450,000,000 (450 Million PLSR | 90%)
+<br> Block Maturity: 41
+<br> Curvehash (PoW) block time: 187 seconds
+<br> MinotaurX (PoW) block time: 125 seconds
+<br> Staking (PoS) block time: 75 seconds
+<br> Average block time: 38 seconds
+<br> Difficulty time: 2,304 blocks
+<br> Block reward: 45 PLSR
+<br> Daily Emissions: 100,000 PLSR
+<br> P2P Port: 5995
+<br> RPC Port: 5996
+<br> Halving period: 2,500,000 blocks (PoW Mined) (~5.85 yrs)
+<br> Total PoW + PoS reward phase: 202.2 yrs
 
 # Pulsar Coin Images
 
