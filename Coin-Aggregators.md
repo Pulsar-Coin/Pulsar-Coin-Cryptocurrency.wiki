@@ -63,3 +63,14 @@ We have made a wide range of [Pulsar Coin Images](https://github.com/Pulsar-Coin
 # About Pulsar Coin
 
 Since its debut on Janurary 28, 2022, Pulsar Coin ("PLSR") has innovated to be a Fast and Secure savings coin on its own blockchain. At the present time, Pulsar uses three mechanisms across both CPUs and GPUs to secure its blockchain: Proof-of-Work (PoW)-Curvehash, PoW-MinotaurX, and Proof-of-Stake (PoS). An additional mechanism using Masternodes will soon add a fourth layer of consensus to the Pulsar blockchain, further enhancing both security and confidence. **Pulsar's goal is to be a Fast and Secure Savings Coin with 4x Security.** As a savings coin, Pulsar stands to provide a postitive return on investment to its holders who stake their balance in their wallet and offers both a Windows/Linux desktop wallet and a community wallet accessible in the official Pulsar Discord. PoW miners using the Pulsar Auto Exchange Pool effectively become exchange traders who further help support Pulsar's price on traditional exchanges with their mining effort: price support increases as more miners contribute more hashrate to the autoexchange pool.
+
+# Aggregator Links
+
+* CoinGecko -- https://www.coingecko.com/en/coins/pulsar-coin
+* CoinMarketCap -- SOON 
+* Cryptorank -- SOON
+* CoinPaprika -- https://coinpaprika.com/coin/plsr-pulsar-coin/
+* Blockspot.io -- https://blockspot.io/coin/pulsar-coin/
+* Coincodex -- https://coincodex.com/crypto/pulsar/
+* LiveCoinWatch -- https://www.livecoinwatch.com/price/PulsarCoin-PLSR
+* CoinMarketLeague -- https://coinmarketleague.com/coin/pulsarcoin
