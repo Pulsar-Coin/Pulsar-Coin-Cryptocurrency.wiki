@@ -31,7 +31,7 @@ _If your application requires higher request rate, please contact Coin developer
 
 At the present time, Pulsar Coin is chiefly traded on [XeggeX](https://xeggex.com/) and uses "PLSR" as its ticker symbol. Available on this exchange is the [XeggeX Rest API](https://xeggex.com/api) and the [XeggeX Websocket API](https://xeggex.com/wsapi).
 
-* [XeggeX PLSR Ticker Rest API](https://api.xeggex.com/api/v2/asset/getbyticker/PLSR)
+### [XeggeX PLSR Ticker Rest API](https://api.xeggex.com/api/v2/asset/getbyticker/PLSR)
 * [PLSR_USDT](https://xeggex.com/market/PLSR_USDT) -- [Rest API](https://api.xeggex.com/api/v2/market/getbysymbol/PLSR_USDT)
 * [PLSR_BTC](https://xeggex.com/market/PLSR_BTC) -- [Rest API](https://api.xeggex.com/api/v2/market/getbysymbol/PLSR_BTC)
 * [PLSR_LTC](https://xeggex.com/market/PLSR_LTC) -- [Rest API](https://api.xeggex.com/api/v2/market/getbysymbol/PLSR_LTC)
