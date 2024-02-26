@@ -7,6 +7,9 @@
 * Visit the Pulsar Coin Explorer at: [Explorer](https://explorer.pulsarcoin.info)
 * Current price and market information can be found at [CoinGecko](https://www.coingecko.com/en/coins/pulsar-coin), [CoinPaprika](https://coinpaprika.com/coin/plsr-pulsar-coin/), and [Blockspot.io](https://blockspot.io/coin/pulsar-coin/)
 
+## Listing Information for Aggregators and Exchanges
+***
+* Please visit our [Wiki](https://github.com/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/wiki/Coin-Aggregators) for relevant icons, links, descriptions.
 
 ## **Unofficial** Mining Calculators can be found at:
 ***
