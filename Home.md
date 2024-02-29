@@ -6,6 +6,7 @@
 * Official Latest Release for the Pulsar Coin Core Wallet: [Latest Releases](https://github.com/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/releases/latest)
 * Visit the Pulsar Coin Explorer at: [Explorer](https://explorer.pulsarcoin.info)
 * Current price and market information can be found at [CoinGecko](https://www.coingecko.com/en/coins/pulsar-coin), [CoinPaprika](https://coinpaprika.com/coin/plsr-pulsar-coin/), and [Blockspot.io](https://blockspot.io/coin/pulsar-coin/)
+* We encourage you to watch our series of YouTube videos available on the [Team Pulsar Coin YouTube Channel](https://www.youtube.com/@TeamPulsarCoin). Be sure to like the videos and subscribe to the channel to convince the YouTube algo to display our content to more users.
 
 ## Listing Information for Aggregators and Exchanges
 ***
