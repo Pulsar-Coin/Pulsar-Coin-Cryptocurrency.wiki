@@ -85,8 +85,8 @@ However, in the below example, I showcase the content of **my** customized XMRig
         "init-avx2": -1,
         "mode": "auto",
         "1gb-pages": true,
-        "rdmsr": false,
-        "wrmsr": false,
+        "rdmsr": true,
+        "wrmsr": true,
         "cache_qos": false,
         "numa": true,
         "scratchpad_prefetch_mode": 1
