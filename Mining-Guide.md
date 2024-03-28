@@ -24,20 +24,23 @@ Check the list of pools and their supported algos on [GPU | Curvehash | MiningPo
 
 1. Download the latest [SRBMiner](https://github.com/doktor83/SRBMiner-Multi/releases) for your OS (Windows or Linux).
 
-2. Extract the archive. You should have a folder called `SRBMiner-Multi-2-4-7` with `SRBMiner-MULTI` and a bunch of batch files (.bat) or shell scripts (.sh) called `start-mining-<coin>`. Edit the `start-mining-pulsar` file and replace the `SRBMiner-MULTI` line with the correct one for the pool you chose. See below for more details on how to [configure your miner](#configure-your-miner).
+2. Extract the archive. You should have a folder called `SRBMiner-Multi-2-4-7` (the naming structure will reflect the mining program version) with `SRBMiner-MULTI` and a bunch of batch files (.bat) or shell scripts (.sh) called `start-mining-<coin>`. Edit the `start-mining-pulsar` file and replace the `SRBMiner-MULTI` line with the correct one for the pool you chose. See below for more details on how to [configure your miner](#configure-your-miner).
 
 ### Configure Your Miner
 
-Many pools have a configuration generator that produces a string of text you can copy/paste into different miners. Below are two examples for Windows using Rplant and Zergpool. Replace `<PLSR_wallet>` with your Pulsar wallet receiving address, and `<Worker_Name>` with a name you would like to use to identify your miner on the pool. 
+Many pools have a configuration generator that produces a string of text you can copy/paste into different miners. Below are two examples for Windows using MiningPools.pro. Replace `<PLSR_wallet>` with your Pulsar wallet receiving address, and `<Worker_Name>` with a name you would like to use to identify your miner on the pool.
 ```
-:: Rplant
-SRBMiner-MULTI.exe --algorithm curvehash --pool stratum+ssl://stratum-na.rplant.xyz:17030 --wallet <PLSR_wallet>.<Worker_Name> --disable-gpu
+:: MiningPools.Pro CURVEHASH
+SRBMiner-MULTI.exe --algorithm curvehash --pool stratum+tcp://miningpools.pro:5241 --wallet <PLSR_wallet>.<Worker_Name> --pasword c=PLSR
 ```
 ```
-:: Zergpool
-SRBMiner-MULTI.exe --algorithm curvehash --pool stratum+ssl://curvehash.mine.zergpool.com:13343 --wallet <PLSR wallet address>.<Worker Name> -p c=PLSR,mc=PLSR --disable-gpu
+:: MiningPools.pro MINOTAURX
+SRBMiner-MULTI.exe --algorithm minotaurx --pool stratum+tcp://miningpools.pro:4076 --wallet <PLSR_wallet>.<Worker_Name> --password c=PLSR
 ```
-
+View your mining status:
+```
+https://miningpools.pro/?address=<PLSR_wallet>
+```
 ***
 
 ## Pulsar Auto-Exchange
@@ -45,7 +48,7 @@ SRBMiner-MULTI.exe --algorithm curvehash --pool stratum+ssl://curvehash.mine.zer
 [Miningpools.pro](https://miningpools.pro/) supports Pulsar payouts using different mining algorithms beyond just Curvehash and MinotaurX alone. Even though both [Pulsar-Curvehash](https://miningpools.pro/site/gomining?algo=curvehash&symbol=PLSR&coinid=1426) and [Pulsar-MinotaurX](https://miningpools.pro/site/gomining?algo=minotaurx&symbol=PLSRCPU&coinid=1438) are still available, this pool offers additional algorithms, such as Ghostrider, to acquire Pulsar. The Pulsar Auto-Exchange was designed to support Pulsar's price on exchanges through buy-orders while rewarding miners for their hashrate contribution as payouts in PLSR.
 ```
 :: SRBMiner Miningpools.pro
-SRBMiner-MULTI.exe --algorithm ghostrider --pool stratum+tcp://miningpools.pro:5477 --wallet <PLSR wallet address>.<Worker Name> --password c=PLSR
+SRBMiner-MULTI.exe --algorithm ghostrider --pool stratum+tcp://miningpools.pro:5477 --wallet <PLSR_wallet>.<Worker_Name> --password c=PLSR
 ```
 
 
