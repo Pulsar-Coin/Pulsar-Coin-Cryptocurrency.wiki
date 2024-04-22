@@ -100,7 +100,7 @@ If your wallet is not syncing the most common reasons are [no peers](#no-active-
 
     <img src="images/win-gui-optionsconfiginfo.png" width="500">
 
-8. Remove all lines beginning with `addnode=` and `banscore=` from pulsar.conf as these values are already hard coded in the wallet program.
+8. Remove all lines beginning with `addnode=` and `banscore=` and `maxconnections=` from pulsar.conf as these values are already hard coded in the wallet program.
 
 9. Your `pulsar.conf` should now look like this:
 
