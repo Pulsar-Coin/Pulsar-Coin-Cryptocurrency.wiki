@@ -104,7 +104,7 @@ If your wallet is not syncing the most common reasons are [no peers](#no-active-
 
 9. Your `pulsar.conf` should now look like this:
 
-    <img src="images/win-gui-confignodes.png" width="400">
+    ![Pulsar.conf](https://i.imgur.com/jMlC5Ik.png)
 
 10. Save your changes to `pulsar.conf`, quit the Pulsar wallet app, and then run the Pulsar wallet app again.
 
