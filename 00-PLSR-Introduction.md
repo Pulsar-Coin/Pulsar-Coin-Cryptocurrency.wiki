@@ -3,6 +3,8 @@
 
 Since its debut on Janurary 28, 2022, Pulsar Coin ("PLSR") has innovated to be a _Fast and Secure Savings Coin_ on its own blockchain. At the present time, Pulsar uses _**three**_ different mechanisms across both CPUs and GPUs to secure its blockchain: Proof-of-Work (PoW)-Curvehash, PoW-MinotaurX, and Proof-of-Stake (PoS). An additional mechanism using **Masternodes** will soon add a **_fourth_** layer of consensus to the Pulsar blockchain, further enhancing both security and confidence. **Pulsar's goal is to be a Fast and Secure Savings Coin with 4x Security.** As a savings coin, Pulsar stands to provide a postitive return on investment to its holders who stake their balance in their wallet as well as expand its reputation as an excellent store of value. Pulsar Coin offers both a Windows/Linux desktop wallet and a community wallet accessible in the official Pulsar Discord. In other words, participation in the Pulsar Ecosystem does not necessarily require a wallet to be running on your computer as any Discord member is able to generate a unique address on the Pulsar blockchain and conduct regular transactions using the Discord interface. PoW miners using the Pulsar Auto Exchange Pool effectively become exchange traders who further help support Pulsar's price on traditional exchanges with their mining effort: price support for PLSR increases as more miners contribute more hashrate to the autoexchange pool after appropriate mining software configuration.
 
+&#x27A7; [Generate a PLSR address](../wiki/02-PLSR-Address-Creation#prerequisites)
+
 ***
 
 # &#x1F4B5; Investment Mining adds price support
