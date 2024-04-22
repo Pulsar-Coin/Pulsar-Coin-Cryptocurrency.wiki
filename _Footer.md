@@ -1,0 +1,2 @@
+Pulsar Coin Links: 
+[Discord](https://discord.com/invite/VuDakSctNX) &#x1F538; [Explorer](https://explorer.pulsarcoin.info/) &#x1F538; [Twitter](https://twitter.com/TeamPulsarCoin) &#x1F538; [YouTube](https://www.youtube.com/@TeamPulsarCoin) &#x1F538; [Wallet](https://github.com/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/releases) &#x1F538; [Web](https://pulsarcoin.info/) &#x1F538; [Wiki](https://github.com/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/wiki)
