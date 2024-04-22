@@ -49,7 +49,7 @@ The PLSR desktop wallet for Windows and Linux offer the same graphical user inte
 ## &#x1F534; Step 4: Backup the Wallet
 
 >[!NOTE]
-> * [PLSR Desktop Wallet Backup Procedure](../wiki/03-PLSR-Acquisition#backup-the-wallet)
+> * [PLSR Desktop Wallet Backup Procedure](../wiki/03-PLSR-Acquisition#-backup-the-wallet)
 
 ***
 
