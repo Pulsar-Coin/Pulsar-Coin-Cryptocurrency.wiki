@@ -126,7 +126,7 @@ exit
 */30 * * * * /home/<user>/.pulsar/pulsar-scripts/unlock-pulsar.sh
 ```
 
-Setting up your wallet to automatically load after a reboot and configuring either the Windows task manager or the Linux contab to execute the auto-staking script will help ensure that your wallet is available to participate in Pulsar Coin's PoS rewards mechanism. Due to the unpredictable nature of a power loss or a mandatory system restart, you will be doing your part to ensure your wallet's high availability. We do not necessarily recommend that all users implement auto-unlocking due to the security vulnerability of saving the wallet's passphrase in a plain-text file. However, using a secure and dedicate machine to host the Pulsar wallet is the first step of creating a safe and secure environment for both your wallet and the scripts.
+Setting up your wallet to automatically load after a reboot and configuring either the Windows task manager or the Linux contab to execute the auto-staking script will help ensure that your wallet is available to participate in Pulsar Coin's PoS rewards mechanism. Due to the unpredictable nature of a power loss or a mandatory system restart, you will be doing your part to ensure your wallet's high availability. We do not necessarily recommend that all users implement auto-unlocking due to the security vulnerability of saving the wallet's passphrase in a plain-text file. However, using a secure and dedicated machine to host the Pulsar wallet is the first step of creating a safe and secure environment for both your wallet and the scripts.
 
 ***
 
@@ -169,7 +169,7 @@ A user may backup their wallet anytime that the PLSR wallet is running. To do so
 
 # &#x1F52C; Software Tweaks
 
-`pulsar.conf` can be edited to accomodate a Pulsar Node cluster and implement other user configurations. Editing the `pulsar.conf` will override the default hardcoded values found in the wallet's source code, therefore, edits to the `pulsar.conf` file should be taken seriously and with the upmost of care. If you having difficulties with your wallet installation, you may backup or rename your existing `pulsar.conf` file before implementing default values for it as part of the Pulsar Wallet troubleshooting process. For changes to `pulsar.conf` to take effect, a wallet restart is necessary.
+`pulsar.conf` can be edited to accomodate a Pulsar Node cluster and implement other user configurations. Editing the `pulsar.conf` will override the default hardcoded values found in the wallet's source code, therefore, edits to the `pulsar.conf` file should be taken seriously and with the upmost of care. If you are having difficulties with your wallet installation, you may backup or rename your existing `pulsar.conf` file before implementing default values for it as part of the Pulsar Wallet troubleshooting process. For changes to `pulsar.conf` to take effect, a wallet restart is necessary.
 
 ```
 rpcuser=username
