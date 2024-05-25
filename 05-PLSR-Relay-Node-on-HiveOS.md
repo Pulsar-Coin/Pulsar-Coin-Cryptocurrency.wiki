@@ -6,6 +6,10 @@
 
 For those interested in expanding and supporting the Pulsar Network, HiveOS provides one avenue of remote managing a Pulsar Node. Because HiveOS is based on Ubuntu Linux, **pulsard** -- a headless, non-GUI, version of Pulsar -- will be used from the command line. While it is indeed possible to activate Pulsar's PoS mechanism on a HiveOS installation, it is not recommended to do so out of an abundance of security and for the fact that the wallet's performance degrades when mining activities occur on the same computer hosting the Pulsar wallet program. That being said, running a Pulsar Node without a wallet balance on a HiveOS installation hosted at different locations can strengthen, support, and expand the Pulsar Network.
 
+>[!WARNING]
+> * You are responsible for knowing how to use the commands found in this guide.
+> * It is recommended to use the guide in a test environment first.
+
 ***
 
 # &#x1F514; Preparations
