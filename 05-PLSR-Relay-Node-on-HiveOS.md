@@ -114,23 +114,6 @@ get_total_ram() {
     free -m | awk '/^Mem:/{print $2}'
 }
 
-# Function to handle apt-get update and upgrade with retries
-apt_get_update_upgrade() {
-  local retries=5
-  local wait_time=10
-  while [ $retries -gt 0 ]; do
-    if sudo apt-get update -y && sudo apt-get upgrade -y --allow-downgrades; then
-      return 0
-    else
-      echo -e "${YELLOW}Failed to acquire dpkg frontend lock. Retrying in ${wait_time} seconds...${RESET}"
-      sleep $wait_time
-      retries=$((retries - 1))
-    fi
-  done
-  echo -e "${RED}Failed to update and upgrade packages after multiple attempts.${RESET}"
-  exit 1
-}
-
 # Colors and styles
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
@@ -139,16 +122,35 @@ MAGENTA='\033[0;35m'
 RED='\033[0;31m'
 RESET='\033[0m'
 
+# Function to handle apt-get update and upgrade with retries
+apt_get_update_upgrade() {
+  local retries=5
+  local wait_time=10
+  while [ $retries -gt 0 ]; do
+    if sudo apt-get update -y && sudo apt-get upgrade -y --allow-downgrades; then
+      return 0
+    else
+      echo -e "${YELLOW}# Failed to acquire dpkg frontend lock. Retrying in ${wait_time} seconds...${RESET}"
+      sleep $wait_time
+      retries=$((retries - 1))
+    fi
+  done
+  echo -e "${RED}# Failed to update and upgrade packages after multiple attempts.${RESET}"
+  exit 1
+}
+
 # Intro
 echo -e "${YELLOW}"
 echo "HiveOS: Pulsar Node Installer"
-echo -e "${RESET}\n"
+echo -e "${RESET}"
+echo ""
 
 # Inform the user about the script's purpose
-echo -e "${CYAN}Preparing HiveOS for${RESET} ${MAGENTA}Pulsar Node${RESET} ${CYAN}installation${RESET}...\n"
+echo -e "${CYAN}> Preparing HiveOS for${RESET} ${MAGENTA}Pulsar Node${RESET} ${CYAN}installation${RESET}..."
+echo ""
 
 # Expand disk space (ignore errors if disk space is already expanded)
-echo -e "${CYAN}Expanding disk space...${RESET}"
+echo -e "${CYAN}> Expanding disk space...${RESET}"
 disk-expand &> /dev/null || true
 echo ""
 
@@ -161,8 +163,8 @@ echo ""
 echo -e "${CYAN}> Updating Ubuntu system packages and installing dependencies...${RESET}"
 apt_get_update_upgrade
 echo ""
-echo -e "${CYAN}> Installing Pulsar dependencies...${RESET}"
-sudo apt-get install -y libboost-program-options-dev libboost-thread-dev libboost-all-dev libminiupnpc-dev libevent-dev libzmq5
+echo -e "${CYAN}# Installing Pulsar dependencies...${RESET}"
+sudo apt-get install -y libboost-all-dev libminiupnpc-dev libevent-dev libzmq5
 echo ""
 
 # Create directory for Pulsar and navigate into it
@@ -171,7 +173,7 @@ mkdir -p /.pulsar && cd /.pulsar || exit
 echo ""
 
 # Retrieve the latest version of Pulsar from GitHub
-echo -e "${CYAN}Fetching the latest version of Pulsar...${RESET}"
+echo -e "${CYAN}> Fetching the latest version of Pulsar...${RESET}"
 latest_pulsar_version=$(curl -sL https://api.github.com/repos/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/releases/latest | jq -r '.tag_name' | sed 's/^v//')
 latest_pulsar_file=$(curl -sL https://api.github.com/repos/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/releases/latest | jq -r '.assets[] | select(.name | startswith("Pulsar")) | .name' | cut -d '-' -f1-2 | head -n1)
 ubuntu_version=$(lsb_release -rs | cut -d'.' -f1) # Get major version of Ubuntu
@@ -181,11 +183,11 @@ if [ "$ubuntu_version" -ge 20 ]; then
 else
     latest_pulsar_file+="-Ubuntu_${ubuntu_version}.tar.gz"
 fi
-echo -e "${CYAN}===${RESET}"
-echo -e "${CYAN}|| Ubuntu Ver:${RESET} ${YELLOW}$ubuntu_version${RESET}"
-echo -e "${CYAN}|| Pulsar Ver:${RESET} ${YELLOW}$latest_pulsar_version${RESET}"
-echo -e "${CYAN}|| Binary Ver:${RESET} ${YELLOW}$latest_pulsar_file${RESET}"
-echo -e "${CYAN}===${RESET}\n"
+
+echo -e "${CYAN}# Ubuntu Ver:${RESET} ${YELLOW}$ubuntu_version${RESET}"
+echo -e "${CYAN}# Pulsar Ver:${RESET} ${YELLOW}$latest_pulsar_version${RESET}"
+echo -e "${CYAN}# Binary Ver:${RESET} ${YELLOW}$latest_pulsar_file${RESET}"
+echo ""
 
 # Download the latest Pulsar Node binary
 echo -e "${CYAN}> Downloading Pulsar binary...${RESET}"
@@ -199,7 +201,7 @@ echo ""
 # Retrieve the latest version of blocks_chainstate from GitHub
 echo -e "${CYAN}> Fetching the latest version of Pulsar blocks_chainstate...${RESET}"
 latest_blocks_chainstate_version=$(curl -s https://api.github.com/repos/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/releases/latest | grep -oP 'blocks_chainstate_\K[0-9.-]+.zip' | sort -V | tail -n 1)
-echo -e "${CYAN}> Latest file version of blocks_chainstate:${RESET} ${YELLOW}blocks_chainstate_$latest_blocks_chainstate_version${RESET}\n"
+echo -e "${CYAN}# Latest file version of blocks_chainstate:${RESET} ${YELLOW}blocks_chainstate_$latest_blocks_chainstate_version${RESET}\n"
 
 # Download the latest blocks_chainstate file
 echo -e "${CYAN}> Please wait:${RESET} ${YELLOW}Downloading blocks_chainstate_$latest_blocks_chainstate_version...${RESET}"
@@ -260,11 +262,10 @@ ExecStop=/bin/kill -15 $MAINPID
 [Install]
 WantedBy=multi-user.target
 EOF
+echo ""
 
 # Check if required packages are installed, and install missing ones
 required_packages=(
-  "libboost-program-options-dev"
-  "libboost-thread-dev"
   "libboost-all-dev"
   "libminiupnpc-dev"
   "libevent-dev"
@@ -274,10 +275,10 @@ required_packages=(
 echo -e "${CYAN}> Verifying required packages...${RESET}"
 for package in "${required_packages[@]}"; do
   if ! dpkg -l | grep -q "^ii  $package"; then
-    echo -e "${YELLOW}Package ${package} is missing. Installing...${RESET}"
+    echo -e "${YELLOW}# Package ${package} is missing. Installing...${RESET}"
     sudo apt-get install -y "$package"
   else
-    echo -e "${GREEN}Package ${package} is already installed.${RESET}"
+    echo -e "${GREEN}# Package ${package} is already installed.${RESET}"
   fi
 done
 echo ""
@@ -295,9 +296,10 @@ echo ""
 echo -e "${CYAN}> Pulsar Status (systemctl status pulsar)...${RESET}"
 systemctl status pulsar.service
 echo ""
-echo ""
 
 # Inform the user about completion of the installation process
-echo -e "${MAGENTA}Please reboot now.${RESET}"
-echo -e "${GREEN}Pulsar Node installation completed successfully!${RESET}"
+echo -e "${MAGENTA}> Please reboot now.${RESET}"
+echo ""
+echo -e "${GREEN}> Pulsar Node installation completed successfully!${RESET}"
+echo ""
 ```
