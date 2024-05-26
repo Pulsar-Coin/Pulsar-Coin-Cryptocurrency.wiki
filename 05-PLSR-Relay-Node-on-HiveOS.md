@@ -119,7 +119,7 @@ apt_get_update_upgrade() {
   local retries=5
   local wait_time=10
   while [ $retries -gt 0 ]; do
-    if sudo apt-get update -y && sudo apt-get upgrade -y; then
+    if sudo apt-get update -y && sudo apt-get upgrade -y --allow-downgrades; then
       return 0
     else
       echo -e "${YELLOW}Failed to acquire dpkg frontend lock. Retrying in ${wait_time} seconds...${RESET}"
