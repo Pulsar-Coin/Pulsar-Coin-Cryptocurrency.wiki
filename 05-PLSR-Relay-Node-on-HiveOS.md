@@ -67,142 +67,236 @@ For those interested in expanding and supporting the Pulsar Network, HiveOS prov
 
 ![HiveOS Command Line Interface CLI](https://i.imgur.com/D4vrg80.png)
 
-## &#x1F440; Commands
+## &#x1F440; Pulsar Script for HiveOS
 
-`1. Ubuntu Version`
-
-```
-:/# lsb_release -a
-```
-
-`2. Preparation`
-<br/>PREPARE ALL VERSIONS OF HIVEOS FOR THE PULSAR BINARY
+`install-pulsar.sh`<br>
+Before running this script, make sure you `chmod +x` this file.
 
 ```
-:/# disk-expand
-:/# sudo apt-get update -y && sudo apt-get upgrade -y && sudo apt-get install -y libboost-all-dev libminiupnpc-dev libevent-dev libzmq5
-:/# reboot
-:/# cd / && sudo mkdir .pulsar && sudo chmod +x .pulsar && cd .pulsar
+/#: nano install-pulsar.sh
+/#: chmod +x install-pulsar.sh
 ```
 
-`3a. Pulsar Binary: if (lsb_release -a == Ubuntu 18.04.6 LTS) then:`
-<br/>PULSAR BINARY USED DEPENDS ON HIVEOS UBUNTU VERSION RUNNING
-
 ```
-:/# sudo wget https://github.com/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/releases/download/v1.1.6/Pulsar-1.1.6.2-Ubuntu_18.tar.gz && tar xvf Pulsar-1.1.6.2-Ubuntu_18.tar.gz && rm -f Pulsar-1.1.6.2-Ubuntu_18.tar.gz && sudo chmod +x pulsar*
-```
+#!/bin/bash
 
-`3b. Pulsar Binary: elseif (lsb_release -a == Ubuntu 20.04.6 LTS) then:`
-<br/>PULSAR BINARY USED DEPENDS ON HIVEOS UBUNTU VERSION RUNNING
+# install-pulsar.sh
+#
+# This script will setup a Pulsar Relay Node.
+# Verified to work with: 
+#	Ubuntu 20.04: hiveos-0.6-225-beta@240131.img.xz
+#	Ubuntu 18.04: hiveos-0.6-222-stable@230512.img.xz
+#
+# It is not recommended to hold a balance or enable wallet PoS on this installation.
+# Remember to enable port forwarding (5995 tcp) in your router to this machine.
+# Or ensure that UPnP is enabled and operational in your router's settings.
+#
+# Check out: https://github.com/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/wiki/03-PLSR-Acquisition#xmrigcc
+# If you intend on mining, consider using the following CPU configuration for XMRigCC:
+#
+# "cpu": {
+#   "force-autoconfig": true,  
+#   "huge-pages": true,
+#   "huge-pages-jit": false,
+#   "hw-aes": true,
+#   "priority": null,
+#   "max-cpu-usage": 50,
+#   "max-threads-hint": 100,
+#   "memory-pool": false,
+#   "asm": true
+# }
 
-```
-:/# sudo wget https://github.com/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/releases/download/v1.1.6/Pulsar-1.1.6.2-x86_64-linux.tar.gz && tar xvf Pulsar-1.1.6.2-x86_64-linux.tar.gz && rm -f Pulsar-1.1.6.2-x86_64-linux.tar.gz && sudo chmod +x pulsar*
-``` 
+clear
 
-`4. Obtain Latest Blocks & Chainstate`
-<br/>REPLACE YYYY-MM-DD IN BLOCKS_CHAINSTATE FILENAME TO REFLECT LATEST VERSION AVAILABLE ON PULSAR GITHUB
+# Function to calculate total RAM available on the system in MB
+get_total_ram() {
+    free -m | awk '/^Mem:/{print $2}'
+}
 
-```
-:/# sudo wget https://github.com/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/releases/download/v1.1.6/blocks_chainstate_YYYY-MM-DD.zip && unzip blocks_chainstate_YYYY-MM-DD.zip && rm -f blocks_chainstate_YYYY-MM-DD.zip
-```
+# Function to handle apt-get update and upgrade with retries
+apt_get_update_upgrade() {
+  local retries=5
+  local wait_time=10
+  while [ $retries -gt 0 ]; do
+    if sudo apt-get update -y && sudo apt-get upgrade -y; then
+      return 0
+    else
+      echo -e "${YELLOW}Failed to acquire dpkg frontend lock. Retrying in ${wait_time} seconds...${RESET}"
+      sleep $wait_time
+      retries=$((retries - 1))
+    fi
+  done
+  echo -e "${RED}Failed to update and upgrade packages after multiple attempts.${RESET}"
+  exit 1
+}
 
-`5. Create /.pulsar/pulsar.conf`
+# Colors and styles
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+CYAN='\033[0;36m'
+MAGENTA='\033[0;35m'
+RED='\033[0;31m'
+RESET='\033[0m'
 
-```
-:/# sudo nano /.pulsar/pulsar.conf
-```
+# Intro
+echo -e "${YELLOW}"
+echo "HiveOS: Pulsar Node Installer"
+echo -e "${RESET}\n"
 
-`5a. Content of pulsar.conf:`
+# Inform the user about the script's purpose
+echo -e "${CYAN}Preparing HiveOS for${RESET} ${MAGENTA}Pulsar Node${RESET} ${CYAN}installation${RESET}...\n"
 
-```
-# Pulsar Coin Configuration
+# Expand disk space (ignore errors if disk space is already expanded)
+echo -e "${CYAN}Expanding disk space...${RESET}"
+disk-expand &> /dev/null || true
+echo ""
 
+# Force upgrade HiveOS
+echo -e "${CYAN}Updating HiveOS to latest release...${RESET}"
+selfupgrade --force
+echo ""
+
+# Update system packages and install necessary dependencies
+echo -e "${CYAN}> Updating Ubuntu system packages and installing dependencies...${RESET}"
+apt_get_update_upgrade
+echo ""
+echo -e "${CYAN}> Installing Pulsar dependencies...${RESET}"
+sudo apt-get install -y libboost-program-options-dev libboost-thread-dev libboost-all-dev libminiupnpc-dev libevent-dev libzmq5
+echo ""
+
+# Create directory for Pulsar and navigate into it
+echo -e "${CYAN}> Creating directory for Pulsar installation...${RESET}"
+mkdir -p /.pulsar && cd /.pulsar || exit
+echo ""
+
+# Retrieve the latest version of Pulsar from GitHub
+echo -e "${CYAN}Fetching the latest version of Pulsar...${RESET}"
+latest_pulsar_version=$(curl -sL https://api.github.com/repos/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/releases/latest | jq -r '.tag_name' | sed 's/^v//')
+latest_pulsar_file=$(curl -sL https://api.github.com/repos/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/releases/latest | jq -r '.assets[] | select(.name | startswith("Pulsar")) | .name' | cut -d '-' -f1-2 | head -n1)
+ubuntu_version=$(lsb_release -rs | cut -d'.' -f1) # Get major version of Ubuntu
+
+if [ "$ubuntu_version" -ge 20 ]; then
+    latest_pulsar_file+="-x86_64-linux.tar.gz"
+else
+    latest_pulsar_file+="-Ubuntu_${ubuntu_version}.tar.gz"
+fi
+echo -e "${CYAN}===${RESET}"
+echo -e "${CYAN}|| Ubuntu Ver:${RESET} ${YELLOW}$ubuntu_version${RESET}"
+echo -e "${CYAN}|| Pulsar Ver:${RESET} ${YELLOW}$latest_pulsar_version${RESET}"
+echo -e "${CYAN}|| Binary Ver:${RESET} ${YELLOW}$latest_pulsar_file${RESET}"
+echo -e "${CYAN}===${RESET}\n"
+
+# Download the latest Pulsar Node binary
+echo -e "${CYAN}> Downloading Pulsar binary...${RESET}"
+cd /.pulsar
+wget -q "https://github.com/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/releases/download/v${latest_pulsar_version}/${latest_pulsar_file}"
+tar xzf "$latest_pulsar_file"
+rm -f "$latest_pulsar_file"
+chmod +x pulsar*
+echo ""
+
+# Retrieve the latest version of blocks_chainstate from GitHub
+echo -e "${CYAN}> Fetching the latest version of Pulsar blocks_chainstate...${RESET}"
+latest_blocks_chainstate_version=$(curl -s https://api.github.com/repos/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/releases/latest | grep -oP 'blocks_chainstate_\K[0-9.-]+.zip' | sort -V | tail -n 1)
+echo -e "${CYAN}> Latest file version of blocks_chainstate:${RESET} ${YELLOW}blocks_chainstate_$latest_blocks_chainstate_version${RESET}\n"
+
+# Download the latest blocks_chainstate file
+echo -e "${CYAN}> Please wait:${RESET} ${YELLOW}Downloading blocks_chainstate_$latest_blocks_chainstate_version...${RESET}"
+cd /.pulsar
+wget -q "https://github.com/Pulsar-Coin/Pulsar-Coin-Cryptocurrency/releases/download/v${latest_pulsar_version}/blocks_chainstate_${latest_blocks_chainstate_version}"
+echo -e "${CYAN}> Please wait:${RESET} ${YELLOW}Unpacking...${RESET}"
+unzip -q "blocks_chainstate_${latest_blocks_chainstate_version}"
+echo -e "${YELLOW}> Removing block_chainstate .zip file...${RESET}"
+rm -f "blocks_chainstate_${latest_blocks_chainstate_version}"
+echo ""
+
+# Create configuration file for Pulsar Node in /.pulsar/pulsar.conf
+echo -e "${CYAN}> Creating Pulsar configuration file in /.pulsar/pulsar.conf...${RESET}"
+total_ram=$(get_total_ram)
+dbcache=$((total_ram / 2)) # Use 50% of total RAM as dbcache
+echo -e "${YELLOW}Total RAM available: $total_ram MB${RESET}"
+echo -e "${YELLOW}Setting dbcache to $dbcache MB${RESET}"
+tee /.pulsar/pulsar.conf > /dev/null <<EOF
+# Pulsar Node Configuration
+conf=/.pulsar/pulsar.conf
 daemon=1
-# set 'dbcache' to 50% of system ram in MB. Ex: 32GB
-dbcache=32768
+datadir=/.pulsar
+dbcache=$dbcache
 debugexclude=1
 disablewallet=1
-listen=1
 maxconnections=150
 port=5995
 rpcallowip=127.0.0.1
-rpcallowip=127.0.0.1
+rpcbind=127.0.0.1
 rpcpassword=password
 rpcport=5996
 rpcuser=username
-server=1
 staking=0
 upnp=1
-```
+EOF
 
-`6. Auto-Start pulsard after a reboot`
+# Set permissions for Pulsar Node configuration file
+chmod +x /.pulsar/pulsar.conf
+echo ""
 
-```
-:/# sudo nano /etc/rc.local
-```
+# Create systemd service file for Pulsar Node
+echo -e "${CYAN}> Creating systemd service file for Pulsar...${RESET}"
+tee /etc/systemd/system/pulsar.service > /dev/null <<EOF
+[Unit]
+Description=pulsar
+After=network.target
 
-`6a. Content of rc.local:`
+[Service]
+Type=forking
+User=root
+Restart=on-failure
+TimeoutStopSec=600
 
-```
-#!/bin/bash
-##!/bin/sh -e
-#
-# rc.local
-#
-# This script is executed at the end of each multiuser runlevel.
-# Make sure that the script will "exit 0" on success or any other
-# value on error.
-#
-# In order to enable or disable this script just change the execution
-# bits.
-#
-# By default this script does nothing.
+ExecStart=/.pulsar/pulsard -datadir=/.pulsar -conf=/.pulsar/pulsar.conf -rpcuser=username -rpcpassword=password
 
-/.pulsar/pulsard -datadir=/.pulsar/ -conf=/.pulsar/pulsar.conf
- 
-exit 0
-```
+ExecStop=/bin/kill -15 $MAINPID
 
-`6b. Update permission on rc.local`
+[Install]
+WantedBy=multi-user.target
+EOF
 
-```
-:/# sudo chmod +x /etc/rc.local
-```
+# Check if required packages are installed, and install missing ones
+required_packages=(
+  "libboost-program-options-dev"
+  "libboost-thread-dev"
+  "libboost-all-dev"
+  "libminiupnpc-dev"
+  "libevent-dev"
+  "libzmq5"
+)
 
-`7. Gently close pulsard during a shutdown (rc0.d)`
+echo -e "${CYAN}> Verifying required packages...${RESET}"
+for package in "${required_packages[@]}"; do
+  if ! dpkg -l | grep -q "^ii  $package"; then
+    echo -e "${YELLOW}Package ${package} is missing. Installing...${RESET}"
+    sudo apt-get install -y "$package"
+  else
+    echo -e "${GREEN}Package ${package} is already installed.${RESET}"
+  fi
+done
+echo ""
 
-```
-:/# sudo nano /etc/rc0.d/K01pulsar
-```
+# Reload systemd, enable and start the Pulsar service
+echo -e "${CYAN}> Reloading systemd (systemctl daemon-reload)...${RESET}"
+systemctl daemon-reload
+echo ""
+echo -e "${CYAN}> Enabling pulsar (systemctl enable pulsar)...${RESET}"
+systemctl enable pulsar
+echo ""
+echo -e "${CYAN}> Starting pulsar (systemctl start pulsar)...${RESET}"
+systemctl start pulsar
+echo ""
+echo -e "${CYAN}> Pulsar Status (systemctl status pulsar)...${RESET}"
+systemctl status pulsar.service
+echo ""
+echo ""
 
-`7a. Content of K01pulsar`
-
-```
-#!/bin/bash
-/.pulsar/pulsar-cli stop
-```
-
-`7b. Update permission on K01pulsar`
-
-```
-:/# sudo chmod +x /etc/rc0.d/K01pulsar
-```
-
-`8. Gently close pulsard during a reboot (rc6.d)`
-
-```
-:/# sudo nano /etc/rc6.d/K01pulsar
-```
-
-`8a. Content of K01pulsar`
-
-```
-#!/bin/bash
-/.pulsar/pulsar-cli stop
-```
-
-`8b. Update permission on K01pulsar`
-
-```
-:/# sudo chmod +x /etc/rc6.d/K01pulsar
+# Inform the user about completion of the installation process
+echo -e "${MAGENTA}Please reboot now.${RESET}"
+echo -e "${GREEN}Pulsar Node installation completed successfully!${RESET}"
 ```
