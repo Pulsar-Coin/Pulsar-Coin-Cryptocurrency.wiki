@@ -141,6 +141,7 @@ Data from the [PLSR Whitepaper](https://drive.google.com/file/d/1PNd9VrxJqK3qUKY
 # &#x1F4F8; PLSR Social Media
 
 * `PLSR Discord` &#x1F538; [Pulsar Coin Discord & Discord Wallet](https://discord.com/invite/VuDakSctNX)
+* `PLSR Linktree` &#x1F538; [Pulsar Coin Linktree](https://linktr.ee/teampulsarcoin) 
 * `PLSR Instagram` &#x1F538; [Pulsar Coin Instagram](https://www.instagram.com/teampulsarcoin/)
 * `PLSR Twitter` &#x1F538; [@TeamPulsarCoin - Main](https://twitter.com/TeamPulsarCoin) &#x1F538; [@PulsarCoin - Backup](https://twitter.com/PulsarCoin)
 * `PLSR Youtube` &#x1F538; [Pulsar Coin YouTube](https://www.youtube.com/@TeamPulsarCoin)
