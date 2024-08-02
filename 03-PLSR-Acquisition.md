@@ -27,7 +27,7 @@ The [SRBMiner-Multi Readme](https://github.com/doktor83/SRBMiner-Multi/blob/mast
 
 ```
 :: MiningPools.pro CURVEHASH - EMISSION MINING
-SRBMiner-MULTI.exe --algorithm curvehash --pool stratum+tcp://miningpools.pro:5241 --wallet <PLSR_wallet>.<Worker_Name> --pasword c=PLSR
+SRBMiner-MULTI.exe --algorithm curvehash --pool stratum+tcp://miningpools.pro:5241 --wallet <PLSR_wallet>.<Worker_Name> --password c=PLSR
 ```
 ```
 :: MiningPools.pro MINOTAURX - EMISSION MINING
